@@ -54,10 +54,11 @@
 
 ### 🧠 AI-Driven Analysis
 - **Two-stage analysis pipeline**:
-  - **Stage 1**: Lightweight relevance filtering for quick paper value assessment
+  - **Stage 1** screens the paper's main contribution for scope and checks relevance to prior reading during incremental runs. [Scope rules](docs/PAPER_SOURCES.md)
   - **Stage 2**: Deep comparative analysis with existing papers
 - Support custom LLM models (ModelScope Qwen / OpenAI GPT)
 - Generate structured analysis notes: methodology, core concepts, critical reviews
+- Cold-start and incremental analyses add a collaboration angle after the critical review. Zotero and Feishu Wiki show the paper evidence, research hypothesis, minimal controlled experiment, 0–10 score, and confidence rationale. Feishu notifications show the score, confidence level, and a one-sentence insight.
 
 ### 📚 Automatic Archiving
 - Automatically create Zotero collections and items

@@ -11,6 +11,8 @@ from feishu_sdk import FeishuOpenAPIClient, FeishuSDKError
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, List, Any
 
+from paper_collaboration import COLLABORATION_ANGLE_TITLE, collaboration_angle_lines
+
 try:
     from zoneinfo import ZoneInfo
 except ImportError:  # Python 3.8 on environments without zoneinfo support
@@ -630,6 +632,13 @@ class NotificationManager:
                     "text": f"💬 锐评 / Critical Review:\n{sharp_review}\n"
                 }
             ])
+
+        angle_lines = collaboration_angle_lines(paper.get("collaboration_angle"), compact=True)
+        if angle_lines:
+            sections.append([{
+                "tag": "text",
+                "text": "\n".join([COLLABORATION_ANGLE_TITLE, *angle_lines, ""]),
+            }])
         
         return sections
 

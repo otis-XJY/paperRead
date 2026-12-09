@@ -86,6 +86,16 @@ class PaperSourceTests(unittest.TestCase):
         ranked = rank_candidates([paper], category)
         self.assertEqual([item["source_id"] for item in ranked], ["keep"])
 
+    def test_explicit_attack_title_is_excluded_even_if_it_matches_the_category(self):
+        category = {"discovery_queries": ["language agents"]}
+        security_paper = candidate("arxiv", "attack", "Attacks on Language Agents")
+        transferable_paper = candidate(
+            "arxiv", "keep", "Shared Memory for Language Agents under Prompt Injection",
+            summary="We propose a general shared memory policy and stress-test it under prompt injection.",
+        )
+        ranked = rank_candidates([security_paper, transferable_paper], category, limit=1)
+        self.assertEqual([paper["source_id"] for paper in ranked], ["keep"])
+
     def test_failed_source_has_no_cursor_and_does_not_block_other_source(self):
         original = {key: dict(value) for key, value in PUBLIC_SOURCE_CONFIG.items()}
         try:

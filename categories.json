@@ -139,7 +139,7 @@
       "(abs:LLM OR abs:\"large language model\") AND (abs:\"multi-agent\" OR abs:\"agent team\") AND (abs:evolving OR abs:\"adaptive roles\" OR abs:\"orchestration evolution\" OR abs:\"genetic algorithm\")",
       "(abs:LLM OR abs:\"large language model\") AND (abs:\"multi-agent\" OR abs:agents) AND (abs:scaling OR abs:scalability OR abs:\"number of agents\" OR abs:\"team size\" OR abs:\"agent population\" OR abs:\"collaborative scaling\" OR abs:\"scaling law\" OR abs:\"emergent collaboration\")",
       "(abs:LLM OR abs:\"large language model\") AND (abs:\"multi-agent\" OR abs:agents) AND (abs:efficiency OR abs:cost OR abs:budget OR abs:\"token overhead\" OR abs:latency OR abs:\"communication overhead\" OR abs:robustness OR abs:resilience OR abs:\"fault tolerance\")",
-      "(abs:LLM OR abs:\"large language model\") AND (abs:\"multi-agent\" OR abs:agents) AND (abs:\"error propagation\" OR abs:\"failure propagation\" OR abs:\"failure attribution\" OR abs:\"credit assignment\" OR abs:diagnosis OR abs:security OR abs:adversarial OR abs:reliability)"
+      "(abs:LLM OR abs:\"large language model\") AND (abs:\"multi-agent\" OR abs:agents) AND (abs:\"error propagation\" OR abs:\"failure propagation\" OR abs:\"failure attribution\" OR abs:\"credit assignment\" OR abs:diagnosis OR abs:reliability)"
     ],
     "arxiv_categories": ["cs:cs:AI", "cs:cs:CL", "cs:cs:MA", "cs:cs:LG", "cs:cs:SE", "cs:cs:SI", "cs:cs:DC", "cs:cs:NI", "cs:cs:CR"],
     "desc": "重点主题：Multi-LLM Agent 的 self-evolution、co-evolution、self-organization、adaptive topology/roles/workflow，以及 scaling、efficiency 和 robustness。"
