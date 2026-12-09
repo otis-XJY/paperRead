@@ -1,0 +1,48 @@
+name: PaperRead collaboration read-only preview
+
+on:
+  push:
+    branches: [codex/collaboration-replay-20261210]
+
+permissions:
+  contents: read
+
+jobs:
+  collaboration-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Replay using configured LLM providers
+        env:
+          MODELSCOPE_API_KEY: ${{ secrets.MODELSCOPE_API_KEY }}
+          ZHIPUAI_API_KEY: ${{ secrets.ZHIPUAI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LLM_PROVIDER_1_API_KEY: ${{ secrets.LLM_PROVIDER_1_API_KEY }}
+          LLM_PROVIDER_2_API_KEY: ${{ secrets.LLM_PROVIDER_2_API_KEY }}
+          LLM_PROVIDER_3_API_KEY: ${{ secrets.LLM_PROVIDER_3_API_KEY }}
+          DRY_RUN: '1'
+          ENABLE_NOTIFICATION: '0'
+          PYTHONUNBUFFERED: '1'
+          LLM_CALL_TIMEOUT_SECONDS: '100'
+        run: |
+          umask 077
+          python -u replay_collaboration.py "$RUNNER_TEMP/paperread-preview.json"
+      - name: Return encrypted previews
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f "$RUNNER_TEMP/paperread-preview.json" ]; then
+            openssl cms -encrypt -binary -aes-256-gcm \
+              -in "$RUNNER_TEMP/paperread-preview.json" -outform DER \
+              -out "$RUNNER_TEMP/paperread-preview.der" replay-public.pem
+            echo PAPERREAD_PREVIEW_CMS_BEGIN
+            base64 -w 120 "$RUNNER_TEMP/paperread-preview.der"
+            echo PAPERREAD_PREVIEW_CMS_END
+          fi

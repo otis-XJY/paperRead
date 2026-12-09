@@ -12,6 +12,7 @@ import os
 from urllib.parse import urlsplit
 
 from feishu_sdk import FeishuOpenAPIClient, FeishuSDKError
+from paper_collaboration import COLLABORATION_ANGLE_TITLE, collaboration_angle_lines
 from paper_dedup import TITLE_SIMILARITY_THRESHOLD, find_duplicate_groups, title_similarity
 
 CACHE_FILE = "feishu_wiki_node_cache.json"
@@ -632,6 +633,13 @@ class FeishuWikiClient:
                 text_el("锐评 / Critical Review", bold=True)
             ], heading_level=3))
             blocks.append(paragraph_block([text_el(sharp_review, italic=True)]))
+
+        angle_lines = collaboration_angle_lines(paper_info.get("collaboration_angle"))
+        if angle_lines:
+            blocks.append(paragraph_block([
+                text_el(COLLABORATION_ANGLE_TITLE, bold=True)
+            ], heading_level=3))
+            blocks.extend(paragraph_block([text_el(line)]) for line in angle_lines)
 
         return blocks
 
