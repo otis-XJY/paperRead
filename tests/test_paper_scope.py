@@ -142,6 +142,8 @@ def test_workflow_renders_collaboration_after_the_review(workflow, first_run):
     workflow.ensure_item_in_collection = Mock()
     angle_response = {
         "evidence": "论文使用相关性分数 < 1 的信号来路由上下文。",
+        "research_idea": "刻画接收方观测重叠时，通信如何压缩重复证据。用接收方已知信息估计边际贡献。",
+        "novelty_check": "核查已有相关性路由是否建模了接收方的证据覆盖情况。",
         "hypothesis": "让不同 Agent 只转发互补证据，有望降低重复检索。",
         "experiment": "固定总 token，对比原路由与选择性转发，比较成功率。",
         "score_components": {"necessity": 4, "discovery": 2, "feasibility": 2},
@@ -163,6 +165,8 @@ def test_workflow_renders_collaboration_after_the_review(workflow, first_run):
     zotero_note = workflow.zot.create_items.call_args.args[0][0]["note"]
     assert zotero_note.index("锐评") < zotero_note.index("【协作角度】")
     assert "&lt; 1" in zotero_note
+    assert angle_response["research_idea"] in zotero_note
+    assert angle_response["novelty_check"] in zotero_note
     assert angle_response["experiment"] in zotero_note
 
     wiki_input = workflow.feishu_wiki_client.mirror_paper_to_wiki.call_args.args[1]
@@ -170,6 +174,8 @@ def test_workflow_renders_collaboration_after_the_review(workflow, first_run):
     wiki = json.dumps(wiki_client._paper_info_to_blocks(wiki_input), ensure_ascii=False)
     assert wiki.index("锐评") < wiki.index("【协作角度】")
     assert angle_response["evidence"] in wiki
+    assert angle_response["research_idea"] in wiki
+    assert angle_response["novelty_check"] in wiki
     assert angle_response["experiment"] in wiki
     assert angle_response["confidence_reason"] in wiki
 

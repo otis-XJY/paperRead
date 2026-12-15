@@ -58,7 +58,7 @@
   - **Stage 2**: Deep comparative analysis with existing papers
 - Support custom LLM models (ModelScope Qwen / OpenAI GPT)
 - Generate structured analysis notes: methodology, core concepts, critical reviews
-- Cold-start and incremental analyses add a collaboration angle after the critical review. Zotero and Feishu Wiki show the paper evidence, research hypothesis, minimal controlled experiment, 0–10 score, and confidence rationale. Feishu notifications show the score, confidence level, and a one-sentence insight.
+- Cold-start and incremental analyses add a collaboration angle after the critical review, targeting the research contribution expected at NeurIPS, ICML, or ICLR. Zotero and Feishu Wiki show one standalone research idea, its grounding in the paper, what to check for novelty, a falsifiable controlled experiment, a 0–10 score, and a confidence rationale. Feishu notifications show the score, confidence level, and a one-sentence insight.
 
 ### 📚 Automatic Archiving
 - Automatically create Zotero collections and items
